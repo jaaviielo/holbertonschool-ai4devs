@@ -1,0 +1,46 @@
+graph TD
+    %% Client Applications
+    A[Web Application]
+    B[Mobile Application]
+
+    %% API Gateway
+    A --> C[API Gateway]
+    B --> C
+
+    %% Independent Microservices
+    C --> D[Authentication Service]
+    C --> E[User Service]
+    C --> F[Driver and Vehicle Service]
+    C --> G[Ride Management Service]
+    C --> H[Ride Matching Service]
+    C --> I[Location Tracking Service]
+    C --> J[Payment Service]
+    C --> K[Notification Service]
+    C --> L[Environmental Impact Service]
+
+    %% Individual Databases
+    D --> DB1[(Auth Database)]
+    E --> DB2[(User Database)]
+    F --> DB3[(Driver Database)]
+    G --> DB4[(Ride Database)]
+    H --> DB5[(Matching Database)]
+    I --> DB6[(Location Database)]
+    J --> DB7[(Payment Database)]
+    K --> DB8[(Notification Database)]
+    L --> DB9[(Environmental Database)]
+
+    %% Asynchronous Communication
+    G --> M[Message Broker]
+    H --> M
+    J --> M
+    M --> K
+    M --> L
+
+    %% External Integrations
+    I --> N[Maps and Geolocation API]
+    J --> O[External Payment Gateway]
+    K --> P[Push Notification Provider]
+
+    %% Styling
+    style C fill:#2563eb,color:#fff
+    style M fill:#9333ea,color:#fff
