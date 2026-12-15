@@ -1,9 +1,7 @@
 CarpoolConnect - User Stories
 User Story 1: Employee Registration
 
-As an employee,
-I want to create an account using my corporate email,
-so that I can securely access CarpoolConnect.
+As an employee, I want to create an account using my corporate email so that I can securely access CarpoolConnect.
 
 Acceptance Criteria:
 
@@ -15,9 +13,7 @@ Priority: MVP
 
 User Story 2: User Login
 
-As an employee,
-I want to log in using my registered credentials,
-so that I can access my CarpoolConnect account.
+As an employee, I want to log in using my registered credentials so that I can access my CarpoolConnect account.
 
 Acceptance Criteria:
 
@@ -29,9 +25,7 @@ Priority: MVP
 
 User Story 3: Publish a Ride
 
-As a driver,
-I want to publish a ride with my destination, departure time, and available seats,
-so that other employees can find and request a ride.
+As a driver, I want to publish a ride with my destination, departure time, and available seats so that other employees can find and request a ride.
 
 Acceptance Criteria:
 
@@ -43,9 +37,7 @@ Priority: MVP
 
 User Story 4: Search Available Rides
 
-As a passenger,
-I want to search for available rides using my pickup location and destination,
-so that I can find transportation to work.
+As a passenger, I want to search for available rides using my pickup location and destination so that I can find transportation to work.
 
 Acceptance Criteria:
 
@@ -57,9 +49,7 @@ Priority: MVP
 
 User Story 5: Request a Ride
 
-As a passenger,
-I want to request an available seat in a published ride,
-so that I can arrange transportation with another employee.
+As a passenger, I want to request an available seat in a published ride so that I can arrange transportation with another employee.
 
 Acceptance Criteria:
 
@@ -71,9 +61,7 @@ Priority: MVP
 
 User Story 6: Manage Booking Requests
 
-As a driver,
-I want to accept or reject passenger booking requests,
-so that I can control who joins my ride.
+As a driver, I want to accept or reject passenger booking requests so that I can control who joins my ride.
 
 Acceptance Criteria:
 
@@ -85,9 +73,7 @@ Priority: MVP
 
 User Story 7: Manage Published Rides
 
-As a driver,
-I want to edit or cancel my published rides,
-so that I can keep ride information accurate and updated.
+As a driver, I want to edit or cancel my published rides so that I can keep ride information accurate and updated.
 
 Acceptance Criteria:
 
@@ -99,9 +85,7 @@ Priority: High
 
 User Story 8: Receive Notifications
 
-As a passenger,
-I want to receive notifications about my booking status and ride updates,
-so that I can stay informed about my transportation arrangements.
+As a passenger, I want to receive notifications about my booking status and ride updates so that I can stay informed about my transportation arrangements.
 
 Acceptance Criteria:
 
@@ -113,9 +97,7 @@ Priority: High
 
 User Story 9: Rate and Review Rides
 
-As a passenger,
-I want to rate and review completed rides,
-so that I can share my experience and help other employees make informed decisions.
+As a passenger, I want to rate and review completed rides so that I can share my experience and help other employees make informed decisions.
 
 Acceptance Criteria:
 
@@ -127,9 +109,7 @@ Priority: Medium
 
 User Story 10: Manage Employee Accounts
 
-As an administrator,
-I want to view and manage employee accounts,
-so that I can maintain a trusted and authorized corporate community.
+As an administrator, I want to view and manage employee accounts so that I can maintain a trusted and authorized corporate community.
 
 Acceptance Criteria:
 
@@ -141,9 +121,7 @@ Priority: MVP
 
 User Story 11: Monitor Platform Activity
 
-As an administrator,
-I want to view platform activity and ride statistics,
-so that I can monitor how employees use CarpoolConnect.
+As an administrator, I want to view platform activity and ride statistics so that I can monitor how employees use CarpoolConnect.
 
 Acceptance Criteria:
 
@@ -155,9 +133,7 @@ Priority: High
 
 User Story 12: Track Environmental Impact
 
-As an employee,
-I want to view estimated environmental benefits from shared rides,
-so that I can understand how carpooling contributes to sustainability.
+As an employee, I want to view estimated environmental benefits from shared rides so that I can understand how carpooling contributes to sustainability.
 
 Acceptance Criteria:
 
