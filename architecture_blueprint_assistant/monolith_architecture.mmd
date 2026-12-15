@@ -1,0 +1,40 @@
+graph TD
+    %% Client Layer
+    A[Web Application]
+    B[Mobile Application]
+
+    %% Application Layer
+    C[Backend Monolithic Application]
+
+    %% Business Modules
+    C --> D[Authentication Module]
+    C --> E[User Management Module]
+    C --> F[Driver and Vehicle Module]
+    C --> G[Ride Booking and Matching Module]
+    C --> H[Location Tracking Module]
+    C --> I[Payment Module]
+    C --> J[Notification Module]
+    C --> K[Environmental Impact Module]
+
+    %% Data Layer
+    D --> L[(Centralized PostgreSQL Database)]
+    E --> L
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    %% External Integrations
+    G --> M[Maps and Geolocation API]
+    I --> N[External Payment Gateway]
+    J --> O[Push Notification Provider]
+
+    %% Client Communication
+    A --> C
+    B --> C
+
+    %% Styling
+    style C fill:#2563eb,color:#fff
+    style L fill:#15803d,color:#fff
