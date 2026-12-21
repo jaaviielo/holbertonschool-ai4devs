@@ -1,15 +1,16 @@
 openapi: 3.0.3
 
-info: title: E-commerce Inventory API description: API for managing products and inventory in an online store. version: 1.0.0
+info: title: E-commerce Inventory API description: REST API for managing products, prices, stock and inventory in an online store. version: 1.0.0
 
 servers:
 
-url: http://localhost:3000/api/v1
+url: http://localhost:3000/api/v1 description: Local development server
 
-paths: /products: get: summary: Get all products parameters: - name: limit in: query schema: type: integer default: 10 - name: offset in: query schema: type: integer default: 0 responses: '200': description: Products retrieved successfully '500': description: Internal server error
+paths: /products: get: summary: Get all products operationId: getProducts parameters: - name: limit in: query required: false schema: type: integer minimum: 1 maximum: 100 default: 10 - name: offset in: query required: false schema: type: integer minimum: 0 default: 0 responses: '200': description: Products retrieved successfully '400': $ref: '#/components/responses/BadRequest' '429': $ref: '#/components/responses/TooManyRequests' '500': $ref: '#/components/responses/InternalServerError'
 
 post:
   summary: Create a product
+  operationId: createProduct
   security:
     - BearerAuth: []
   requestBody:
@@ -22,23 +23,35 @@ post:
     '201':
       description: Product created successfully
     '400':
-      description: Invalid product data
+      $ref: '#/components/responses/BadRequest'
     '401':
-      description: Unauthorized
+      $ref: '#/components/responses/Unauthorized'
+    '409':
+      $ref: '#/components/responses/Conflict'
+    '422':
+      $ref: '#/components/responses/ValidationError'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
 
 
-/products/{id}: parameters: - name: id in: path required: true schema: type: integer
+/products/{id}: parameters: - name: id in: path required: true schema: type: integer minimum: 1
 
 get:
   summary: Get product by ID
+  operationId: getProductById
   responses:
     '200':
       description: Product retrieved successfully
+    '400':
+      $ref: '#/components/responses/BadRequest'
     '404':
-      description: Product not found
+      $ref: '#/components/responses/NotFound'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
 
 put:
   summary: Update a product
+  operationId: updateProduct
   security:
     - BearerAuth: []
   requestBody:
@@ -50,26 +63,155 @@ put:
   responses:
     '200':
       description: Product updated successfully
+    '400':
+      $ref: '#/components/responses/BadRequest'
     '401':
-      description: Unauthorized
+      $ref: '#/components/responses/Unauthorized'
     '404':
-      description: Product not found
+      $ref: '#/components/responses/NotFound'
+    '409':
+      $ref: '#/components/responses/Conflict'
+    '422':
+      $ref: '#/components/responses/ValidationError'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
+
+patch:
+  summary: Partially update a product
+  operationId: patchProduct
+  security:
+    - BearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/ProductUpdateInput'
+  responses:
+    '200':
+      description: Product partially updated successfully
+    '400':
+      $ref: '#/components/responses/BadRequest'
+    '401':
+      $ref: '#/components/responses/Unauthorized'
+    '404':
+      $ref: '#/components/responses/NotFound'
+    '422':
+      $ref: '#/components/responses/ValidationError'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
 
 delete:
   summary: Delete a product
+  operationId: deleteProduct
   security:
     - BearerAuth: []
   responses:
     '204':
       description: Product deleted successfully
     '401':
-      description: Unauthorized
+      $ref: '#/components/responses/Unauthorized'
     '404':
-      description: Product not found
+      $ref: '#/components/responses/NotFound'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
 
 
 components: securitySchemes: BearerAuth: type: http scheme: bearer bearerFormat: JWT
 
-schemas: ProductInput: type: object required: - name - sku - price - stock properties: name: type: string minLength: 1 sku: type: string price: type: number exclusiveMinimum: true minimum: 0 stock: type: integer minimum: 0
+schemas: Product: type: object required: - id - name - sku - price - stock properties: id: type: integer example: 1 name: type: string minLength: 1 example: Laptop sku: type: string example: LAP-001 price: type: number minimum: 0.01 example: 999.99 stock: type: integer minimum: 0 example: 10
 
-responses: Error: description: General error response content: application/json: schema: type: object properties: message: type: string
+ProductInput:
+  type: object
+  required:
+    - name
+    - sku
+    - price
+    - stock
+  properties:
+    name:
+      type: string
+      minLength: 1
+    sku:
+      type: string
+      minLength: 1
+    price:
+      type: number
+      minimum: 0.01
+    stock:
+      type: integer
+      minimum: 0
+
+ProductUpdateInput:
+  type: object
+  minProperties: 1
+  properties:
+    name:
+      type: string
+      minLength: 1
+    sku:
+      type: string
+      minLength: 1
+    price:
+      type: number
+      minimum: 0.01
+    stock:
+      type: integer
+      minimum: 0
+
+Error:
+  type: object
+  required:
+    - message
+  properties:
+    message:
+      type: string
+      example: Product not found
+    code:
+      type: string
+      example: PRODUCT_NOT_FOUND
+
+
+responses: BadRequest: description: Invalid request content: application/json: schema: $ref: '#/components/schemas/Error'
+
+Unauthorized:
+  description: Missing or invalid JWT token
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
+
+NotFound:
+  description: Product not found
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
+
+Conflict:
+  description: Product SKU already exists
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
+
+ValidationError:
+  description: Product validation failed
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
+
+TooManyRequests:
+  description: Rate limit exceeded
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
+
+InternalServerError:
+  description: Internal server error
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/Error'
