@@ -1,0 +1,20 @@
+AI Assistant Project Configuration
+Project: IDE Workflow Integration
+
+assistant: name: "GitHub Copilot" ide: "Visual Studio Code" enabled: true
+
+languages: python: enabled: true style_guide: "PEP 8" formatter: "black" type_hints: true documentation: "Google-style docstrings" testing_framework: "pytest" rules: - "Use descriptive variable and function names" - "Include type hints in function signatures" - "Handle exceptions appropriately" - "Write unit tests for important functions"
+
+javascript: enabled: true style_guide: "Airbnb" formatter: "Prettier" semicolons: true prefer_const: true testing_framework: "Jest" rules: - "Use ES6+ syntax" - "Prefer const and let over var" - "Handle asynchronous operations properly" - "Use meaningful function and variable names"
+
+html: enabled: true style_guide: "HTML5" rules: - "Use semantic HTML elements" - "Maintain accessibility standards" - "Include appropriate metadata"
+
+css: enabled: true style_guide: "Standard CSS" rules: - "Use reusable CSS classes" - "Follow responsive design practices" - "Maintain consistent naming conventions"
+
+workflows: code_review: enabled: true description: "AI-assisted code review" focus_areas: - "security" - "performance" - "readability" - "maintainability" - "bug_detection" instructions: - "Identify potential bugs" - "Check security risks" - "Suggest performance improvements" - "Explain recommended changes"
+
+documentation_generator: enabled: true description: "Generate documentation from source code" output_formats: - "Python docstrings" - "JavaScript JSDoc" - "Markdown" instructions: - "Document functions and classes" - "Explain parameters and return values" - "Include usage examples" - "Avoid inventing functionality"
+
+test_generator: enabled: true description: "Generate unit tests" focus_areas: - "normal_cases" - "edge_cases" - "error_handling" frameworks: python: "pytest" javascript: "Jest"
+
+safety: review_generated_code: true run_tests_before_commit: true never_expose_secrets: true require_human_review: true
